@@ -36,3 +36,14 @@ gha-fleetguard-2027 audit .github/workflows --format sarif --sarif-out gha-repor
 - `gha_sunset_schedule` · Return the canonical 2027 CI Sunset runner EOS, Node 24 action migration, and OIDC hardening rules catalog. (Free)
 - `gha_audit_fleet_batch` · Batch-audit 1-3 workflow/action artifacts free offline; >3 files requires license or meter credit, with JSON or SARIF output. (Paid)
 - `gha_export_sarif` · Export deterministic SARIF 2.1.0 report for GitHub Actions workflow and action.yml audit findings. (Paid)
+
+## GodParticle products
+
+| Price (USD) | Product |
+| ---: | --- |
+| $19 | [1099 IRIS and 1099-DA offline pack](https://payhip.com/b/YjcMb?utm_source=github&utm_medium=readme) |
+| $49 | [1099 Pro · 51 jurisdictions](https://godparticle.dev/?utm_source=github&utm_medium=readme#validators) |
+| $149 | [Pro Pass · 10 offline packs](https://payhip.com/b/kwZar?utm_source=github&utm_medium=readme) |
+| $299 | [Team Pack · five seats](https://payhip.com/b/zBwAQ?utm_source=github&utm_medium=readme) |
+
+Offline packs include their own tools. They do not activate licensed MCP features.
