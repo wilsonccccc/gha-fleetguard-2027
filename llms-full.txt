@@ -1,0 +1,37 @@
+# GHA FleetGuard-2027 CI Sunset Auditor
+
+MCP 2026-07-28 · gha-fleetguard-2027 · offline deterministic GitHub Actions 2027 CI Sunset audit
+Universal Credits: https://buy.polar.sh/polar_cl_zbL53gEC4vHoRGPMyZHFSsbfxhgFCxMXbfyaP4KY2Hv
+
+> **Engineering Disclaimer:** Deterministic technical validation software provided strictly "as is" for informational and internal engineering CI/CD inspection workflows. It is not a substitute for qualified human engineering or security review.
+
+## Tools
+- gha_audit_workflow — Audit one GitHub Actions workflow YAML for 2027 runner EOS, Node 24 deprecations, SHA pinning, and OIDC hardening. (Free)
+
+~~~json
+{"additionalProperties": false, "properties": {"as_of": {"maxLength": 256, "type": "string"}, "path": {"maxLength": 256, "type": "string"}, "workflow_yaml": {"maxLength": 500000, "minLength": 1, "type": "string"}}, "required": ["workflow_yaml"], "type": "object"}
+~~~
+
+- gha_audit_action — Audit one action.yml manifest for Node 20/16/12 deprecation, composite step pinning, and Marketplace description length. (Free)
+
+~~~json
+{"additionalProperties": false, "properties": {"action_yaml": {"maxLength": 500000, "minLength": 1, "type": "string"}, "path": {"maxLength": 256, "type": "string"}}, "required": ["action_yaml"], "type": "object"}
+~~~
+
+- gha_sunset_schedule — Return the canonical 2027 CI Sunset runner EOS, Node 24 action migration, and OIDC hardening rules catalog. (Free)
+
+~~~json
+{"additionalProperties": false, "properties": {"as_of": {"maxLength": 256, "type": "string"}}, "required": [], "type": "object"}
+~~~
+
+- gha_audit_fleet_batch — Batch-audit 1-3 workflow/action artifacts free offline; >3 files requires license or meter credit, with JSON or SARIF output. (Paid)
+
+~~~json
+{"additionalProperties": false, "properties": {"artifacts": {"items": {"additionalProperties": false, "properties": {"content": {"maxLength": 500000, "minLength": 1, "type": "string"}, "kind": {"enum": ["auto", "workflow", "action"], "type": "string"}, "path": {"maxLength": 256, "minLength": 1, "type": "string"}}, "required": ["content"], "type": "object"}, "maxItems": 500, "minItems": 1, "type": "array"}, "as_of": {"maxLength": 256, "type": "string"}, "folder": {"maxLength": 256, "minLength": 1, "type": "string"}, "format": {"enum": ["json", "sarif"], "type": "string"}}, "required": [], "type": "object"}
+~~~
+
+- gha_export_sarif — Export deterministic SARIF 2.1.0 report for GitHub Actions workflow and action.yml audit findings. (Paid)
+
+~~~json
+{"additionalProperties": false, "properties": {"artifacts": {"items": {"additionalProperties": false, "properties": {"content": {"maxLength": 500000, "minLength": 1, "type": "string"}, "kind": {"enum": ["auto", "workflow", "action"], "type": "string"}, "path": {"maxLength": 256, "minLength": 1, "type": "string"}}, "required": ["content"], "type": "object"}, "maxItems": 500, "minItems": 1, "type": "array"}, "as_of": {"maxLength": 256, "type": "string"}}, "required": ["artifacts"], "type": "object"}
+~~~

@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gha-fleetguard-2027"
+version = "1.0.0"
+requires-python = ">=3.10"
+license = "MIT"
+description = "Offline GitHub Actions 2027 CI Sunset, Node 24 deprecation, SHA-pinning, and OIDC auditor"
+readme = "README.md"
+dependencies = ["gp-agent-chassis>=1.0.1,<2"]
+
+[project.urls]
+Homepage = "https://github.com/GodParticle72774/gha-fleetguard-2027"
+Repository = "https://github.com/GodParticle72774/gha-fleetguard-2027"
+
+[project.scripts]
+gha-fleetguard-2027 = "gha_fleetguard_2027:main"
+gha-fleetguard-mcp = "gha_fleetguard_2027:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+gha_fleetguard_2027 = ["*.json"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "../gp_agent_chassis/src"]

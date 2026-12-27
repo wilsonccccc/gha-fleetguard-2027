@@ -1,0 +1,97 @@
+{
+  "catalog_version": "2027.1",
+  "sunset_cutoff_date": "2027-04-01",
+  "deprecated_runners": {
+    "ubuntu-22.04": {
+      "rule_id": "GHA-RUNNER-EOS-01",
+      "eos_date": "2027-04-01",
+      "replacement": "ubuntu-24.04",
+      "alt_replacement": "ubuntu-latest",
+      "severity": "error"
+    },
+    "ubuntu-20.04": {
+      "rule_id": "GHA-RUNNER-EOS-02",
+      "eos_date": "2025-04-01",
+      "replacement": "ubuntu-24.04",
+      "alt_replacement": "ubuntu-latest",
+      "severity": "error"
+    },
+    "macos-13": {
+      "rule_id": "GHA-RUNNER-EOS-03",
+      "eos_date": "2025-12-04",
+      "replacement": "macos-15",
+      "alt_replacement": "macos-latest",
+      "severity": "error"
+    },
+    "windows-2019": {
+      "rule_id": "GHA-RUNNER-EOS-04",
+      "eos_date": "2025-06-30",
+      "replacement": "windows-2025",
+      "alt_replacement": "windows-latest",
+      "severity": "error"
+    }
+  },
+  "deprecated_node_runtimes": {
+    "node20": {
+      "rule_id": "GHA-NODE24-01",
+      "target": "node24",
+      "severity": "error",
+      "note": "Node 20 actions runtime deprecated ahead of Node 24 default transition."
+    },
+    "node16": {
+      "rule_id": "GHA-NODE24-02",
+      "target": "node24",
+      "severity": "error",
+      "note": "Node 16 actions runtime is retired; migrate to node24."
+    },
+    "node12": {
+      "rule_id": "GHA-NODE24-03",
+      "target": "node24",
+      "severity": "error",
+      "note": "Node 12 actions runtime is retired; migrate to node24."
+    }
+  },
+  "node20_legacy_actions": {
+    "actions/checkout": {
+      "max_legacy_major": 4,
+      "target_major": "v5",
+      "severity": "error"
+    },
+    "actions/setup-python": {
+      "max_legacy_major": 5,
+      "target_major": "v6",
+      "severity": "error"
+    },
+    "actions/setup-node": {
+      "max_legacy_major": 4,
+      "target_major": "v5",
+      "severity": "error"
+    },
+    "actions/upload-artifact": {
+      "max_legacy_major": 4,
+      "target_major": "v5",
+      "severity": "error"
+    },
+    "actions/download-artifact": {
+      "max_legacy_major": 4,
+      "target_major": "v5",
+      "severity": "error"
+    },
+    "actions/cache": {
+      "max_legacy_major": 4,
+      "target_major": "v5",
+      "severity": "error"
+    }
+  },
+  "node24_opt_in_env": "FORCE_JAVASCRIPT_ACTIONS_TO_NODE24",
+  "dangerous_triggers": [
+    "pull_request_target",
+    "issue_comment"
+  ],
+  "static_secret_tokens": [
+    "PYPI_API_TOKEN",
+    "TWINE_PASSWORD"
+  ],
+  "marketplace_description_max_chars": 124,
+  "free_preview_limit": 3
+}
