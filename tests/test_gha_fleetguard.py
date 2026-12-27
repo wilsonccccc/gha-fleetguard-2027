@@ -212,6 +212,7 @@ def test_cli_list_server_json_and_openapi_parity() -> None:
     proc = subprocess.run(
         [sys.executable, "-m", "gha_fleetguard_2027", "--list"],
         cwd=str(ROOT),
+        stdin=subprocess.DEVNULL,
         capture_output=True,
         text=True,
         check=True,
