@@ -395,8 +395,8 @@ def audit_workflow_text(
                 severity="warning",
                 path=path,
                 line=1,
-                message=f"Missing '{node24_key}: \"true\"' opt-in for Node 24 JavaScript action readiness.",
-                remediation=f"Set '{node24_key}: \"true\"' in workflow env to validate Node 24 compatibility.",
+                message=f"Missing '{node24_key}: \"true\"' explicit Node 24 enforcement for self-hosted/legacy runners.",
+                remediation=f"Set '{node24_key}: \"true\"' in workflow env when targeting self-hosted or legacy runners to enforce Node 24.",
             )
         )
 

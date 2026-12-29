@@ -6,7 +6,7 @@ Universal Credits: https://buy.polar.sh/polar_cl_zbL53gEC4vHoRGPMyZHFSsbfxhgFCxM
 > **Engineering Disclaimer:** Deterministic technical validation software provided strictly "as is" for informational and internal engineering CI/CD inspection workflows. It is not a substitute for qualified human engineering or security review.
 
 ## Tools
-- gha_audit_workflow — Audit one GitHub Actions workflow YAML for 2027 runner EOS, Node 24 deprecations, SHA pinning, and OIDC hardening. (Free)
+- gha_audit_workflow — Audit one GitHub Actions workflow YAML for 2027 runner EOS, 40-char SHA pinning, OIDC hardening, and legacy Node 20-to-24 migration cleanup. (Free)
 
 ~~~json
 {"additionalProperties": false, "properties": {"as_of": {"maxLength": 256, "type": "string"}, "path": {"maxLength": 256, "type": "string"}, "workflow_yaml": {"maxLength": 500000, "minLength": 1, "type": "string"}}, "required": ["workflow_yaml"], "type": "object"}

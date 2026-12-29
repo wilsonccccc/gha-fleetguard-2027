@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -209,9 +210,16 @@ def test_cli_list_server_json_and_openapi_parity() -> None:
     server_json = json.loads((ROOT / "server.json").read_text(encoding="utf-8"))
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
 
+    env = {
+        **os.environ,
+        "PYTHONPATH": os.pathsep.join(
+            [str(ROOT / "src"), str(ROOT.parent / "gp_agent_chassis" / "src")]
+        ),
+    }
     proc = subprocess.run(
         [sys.executable, "-m", "gha_fleetguard_2027", "--list"],
         cwd=str(ROOT),
+        env=env,
         stdin=subprocess.DEVNULL,
         capture_output=True,
         text=True,

@@ -36,7 +36,7 @@
       "rule_id": "GHA-NODE24-01",
       "target": "node24",
       "severity": "error",
-      "note": "Node 20 actions runtime deprecated ahead of Node 24 default transition."
+      "note": "Node 20 actions runtime was removed from GitHub-hosted runners in Sept 2026; migrate remaining self-hosted/legacy actions to node24."
     },
     "node16": {
       "rule_id": "GHA-NODE24-02",

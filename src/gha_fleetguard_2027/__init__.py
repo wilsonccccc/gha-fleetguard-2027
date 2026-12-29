@@ -192,7 +192,7 @@ server = FleetGuardServer(PRODUCT, stateless_http=True, json_response=True)
 server.add(
     "gha_audit_workflow",
     _handle_audit_workflow,
-    description="Audit one GitHub Actions workflow YAML for 2027 runner EOS, Node 24 deprecations, SHA pinning, and OIDC hardening.",
+    description="Audit one GitHub Actions workflow YAML for 2027 runner EOS, 40-char SHA pinning, OIDC hardening, and legacy Node 20-to-24 migration cleanup.",
     schema=obj({"workflow_yaml": _STR, "path": _OPT_SHORT, "as_of": _OPT_SHORT}, ["workflow_yaml"]),
 )
 server.add(

@@ -1,0 +1,80 @@
+name: "GHA FleetGuard-2027 CI Sunset & OIDC Gate"
+author: "GodParticle"
+description: "Audit GitHub Actions workflows for ubuntu-22.04 EOS, 40-char SHA pinning, OIDC & Node 24 cutovers with SARIF."
+branding:
+  icon: "shield"
+  color: "green"
+inputs:
+  target-path:
+    description: "Directory containing .github/workflows/*.yml or action.yml files."
+    required: false
+    default: "."
+  sarif-out:
+    description: "Path to write SARIF v2.1.0 findings."
+    required: false
+    default: "gha-fleetguard-2027.sarif"
+  fail-on-error:
+    description: "Exit non-zero if error-level sunset/pinning findings are detected."
+    required: false
+    default: "true"
+outputs:
+  error-count:
+    description: "Number of error-level findings."
+    value: ${{ steps.audit.outputs.error_count }}
+  warning-count:
+    description: "Number of warning-level findings."
+    value: ${{ steps.audit.outputs.warning_count }}
+  sarif-path:
+    description: "Path to generated SARIF v2.1.0 report."
+    value: ${{ steps.audit.outputs.sarif_path }}
+runs:
+  using: "composite"
+  steps:
+    - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      with:
+        python-version: "3.12"
+    - name: Run GHA FleetGuard-2027 Offline SARIF Audit
+      id: audit
+      shell: bash
+      env:
+        TARGET: ${{ inputs.target-path }}
+        SARIF: ${{ inputs.sarif-out }}
+        FAIL_ON_ERROR: ${{ inputs.fail-on-error }}
+      run: |
+        set -euo pipefail
+        [[ "$SARIF" != *$'\n'* && "$SARIF" != *$'\r'* ]] || exit 2
+        python -I -S -B -X utf8 -c '
+        import json, os, pathlib, shutil, sys, tempfile
+        # Load only the standalone auditor. The MCP entry point imports gp_agent_chassis.
+        source = pathlib.Path(os.environ["GITHUB_ACTION_PATH"]) / "src" / "gha_fleetguard_2027"
+        with tempfile.TemporaryDirectory() as tmp:
+            package = pathlib.Path(tmp) / "gha_fleetguard_2027"
+            package.mkdir()
+            for name in ("auditor.py", "yaml_ast.py", "rules_2027.json"):
+                shutil.copyfile(source / name, package / name)
+            sys.path.insert(0, tmp)
+            from gha_fleetguard_2027.auditor import audit_artifact_text, collect_folder_artifacts, findings_to_sarif
+            sys.path.pop(0)
+        target = os.environ["TARGET"]
+        sarif_out = os.environ["SARIF"]
+        items = collect_folder_artifacts(target)[:3]
+        findings = []
+        for idx, item in enumerate(items, 1):
+            rep = audit_artifact_text(str(item["content"]), path=str(item.get("path") or f"wf-{idx}.yml"), kind=str(item.get("kind") or "auto"))
+            findings.extend(rep["findings"])
+        sarif_doc = findings_to_sarif(findings, tool_name="gha-fleetguard-2027", tool_version="1.0.0")
+        pathlib.Path(sarif_out).write_text(json.dumps(sarif_doc, indent=2) + "\n", encoding="utf-8")
+        err_n = sum(1 for f in findings if f["severity"] == "error")
+        warn_n = sum(1 for f in findings if f["severity"] == "warning")
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+            print(f"error_count={err_n}", file=out)
+            print(f"warning_count={warn_n}", file=out)
+            print(f"sarif_path={sarif_out}", file=out)
+        summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+        if summary_path:
+            with open(summary_path, "a", encoding="utf-8") as sm:
+                sm.write("### GHA FleetGuard-2027 Deterministic CI Sunset Gate\n\n")
+                sm.write(f"- **Files scanned (free 3-file preview):** `{len(items)}` | **Errors:** `{err_n}` | **Warnings:** `{warn_n}` | **SARIF:** `{sarif_out}`\n")
+                sm.write("- **Need unlimited multi-repo batch CI & offline pure-stdlib packs?** [All 10 Offline Packs — $149 Pro Pass](https://payhip.com/b/kwZar) · [5-Seat Team Pack — $299 (Polar MoR)](https://buy.polar.sh/polar_cl_R9mWjGaIgxE4mZVwkOIZgGTtsJwEElGrzOvmp4DKuj0?utm_source=github_action&utm_medium=step_summary) · [Interactive Scratchpad](https://godparticle.dev/playgrounds/gha-npm-oidc-2027.html)\n")
+        sys.exit(2 if err_n and os.environ["FAIL_ON_ERROR"] == "true" else 0)
+        '

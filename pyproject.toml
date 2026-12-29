@@ -7,7 +7,7 @@ name = "gha-fleetguard-2027"
 version = "1.0.0"
 requires-python = ">=3.10"
 license = "MIT"
-description = "Offline GitHub Actions 2027 CI Sunset, Node 24 deprecation, SHA-pinning, and OIDC auditor"
+description = "Offline GitHub Actions 2027 CI Sunset (ubuntu-22.04 EOS), 40-char SHA pinning, OIDC hardening, and Node 24 migration auditor"
 readme = "README.md"
 dependencies = ["gp-agent-chassis>=1.0.1,<2"]
 

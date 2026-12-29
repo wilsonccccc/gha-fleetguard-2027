@@ -32,7 +32,7 @@
     "/tools/gha_audit_workflow": {
       "post": {
         "operationId": "gha_audit_workflow",
-        "summary": "Audit one GitHub Actions workflow YAML for 2027 runner EOS, Node 24 deprecations, SHA pinning, and OIDC hardening. (Free)",
+        "summary": "Audit one GitHub Actions workflow YAML for 2027 runner EOS, 40-char SHA pinning, OIDC hardening, and legacy Node 20-to-24 migration cleanup. (Free)",
         "requestBody": {
           "required": true,
           "content": {
