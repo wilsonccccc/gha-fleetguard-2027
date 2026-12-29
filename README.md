@@ -1,6 +1,10 @@
 # GHA FleetGuard-2027 (`L3-11-02`)
 
+[![Glama MCP Server](https://glama.ai/mcp/servers/GodParticle72774/gha-fleetguard-2027/badges/score.svg)](https://glama.ai/mcp/servers/GodParticle72774/gha-fleetguard-2027)
+
 Deterministic, offline GitHub Actions workflow and `action.yml` YAML/AST auditor built on `gp-agent-chassis` for the **2027 CI Sunset** (`ubuntu-22.04` EOS `2027-04-01`), **40-character SHA pinning**, **OIDC least-privilege hardening**, and **post-Node 20 removal Node 24 migration cleanup**.
+
+**Zero-Upload Browser Preview:** [godparticle.dev/playgrounds/gha-npm-oidc-2027.html](https://godparticle.dev/playgrounds/gha-npm-oidc-2027.html) · **Directory:** [Glama](https://glama.ai/mcp/servers/GodParticle72774/gha-fleetguard-2027) · [TensorBlock PR #13481](https://github.com/TensorBlock/awesome-mcp-servers/pull/13481) · `mcpservers.org` Free queue submitted
 
 ## What It Checks
 
