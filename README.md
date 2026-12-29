@@ -1,6 +1,8 @@
 # GHA FleetGuard-2027 (`L3-11-02`)
 
 [![Glama MCP Server](https://glama.ai/mcp/servers/GodParticle72774/gha-fleetguard-2027/badges/score.svg)](https://glama.ai/mcp/servers/GodParticle72774/gha-fleetguard-2027)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-godparticle72774-gha-fleetguard-2027-0c126385/badge.svg)](https://www.tensorblock.co/mcp/servers/github-godparticle72774-gha-fleetguard-2027-0c126385)
+
 
 Deterministic, offline GitHub Actions workflow and `action.yml` YAML/AST auditor built on `gp-agent-chassis` for the **2027 CI Sunset** (`ubuntu-22.04` EOS `2027-04-01`), **40-character SHA pinning**, **OIDC least-privilege hardening**, and **post-Node 20 removal Node 24 migration cleanup**.
 
